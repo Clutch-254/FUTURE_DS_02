@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Campaign Performance Tracker</title>
+    <meta name="description" content="Analyze Facebook and Instagram ad campaign performance, engagement, CTR, and ROI with interactive dashboard">
+    <meta name="keywords" content="social media analytics, campaign tracker, Facebook ads, Instagram ads, marketing analytics, ROI">
+    <meta property="og:title" content="Social Media Campaign Performance Tracker">
+    <meta property="og:description" content="Track and optimize your social media advertising campaigns">
+    <meta name="twitter:title" content="Social Media Campaign Performance Tracker">
+    <meta name="twitter:description" content="Track and optimize your social media advertising campaigns">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #1877F2;
+            --secondary-color: #E4F0FF;
+            --accent-color: #E1306C;
+            --text-primary: #1C1E21;
+            --text-secondary: #65676B;
+            --border-color: #E4E6EB;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #F0F2F5;
+            color: var(--text-primary);
+        }
+    }
+
+    @layer components {
+        .metric-card {
+            @apply bg-white rounded-xl p-6 shadow-sm border border-[var(--border-color)];
+        }
+        
+        .chart-container {
+            @apply bg-white rounded-xl p-6 shadow-sm border border-[var(--border-color)];
+        }
+        
+        .btn-primary {
+            @apply px-4 py-2 bg-[var(--primary-color)] text-white rounded-lg font-medium hover:opacity-90 transition-opacity;
+        }
+        
+        .btn-secondary {
+            @apply px-4 py-2 bg-white text-[var(--text-primary)] rounded-lg font-medium border border-[var(--border-color)] hover:bg-gray-50 transition-colors;
+        }
+        
+        .platform-badge {
+            @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/MetricCard.js"></script>
+    <script type="text/babel" src="components/CampaignTable.js"></script>
+    <script type="text/babel" src="components/PerformanceChart.js"></script>
+    <script type="text/babel" src="components/PlatformFilter.js"></script>
+    <script type="text/babel" src="utils/mockData.js"></script>
+    <script type="text/babel" src="utils/calculations.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
